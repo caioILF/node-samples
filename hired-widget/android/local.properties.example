@@ -1,0 +1,4 @@
+# Copie para local.properties (não versionar) e preencha:
+widget.url=https://script.google.com/macros/s/SEU_DEPLOYMENT_ID/exec
+widget.token=SEU_TOKEN
+widget.open=https://claude.ai/artifact/2vvUmFQ49Wqd6N4orBoCX1
