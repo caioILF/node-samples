@@ -22,7 +22,7 @@ android {
         versionName = "1.0"
         buildConfigField("String", "DATA_URL", "\"${p("widget.url")}\"")
         buildConfigField("String", "TOKEN", "\"${p("widget.token")}\"")
-        buildConfigField("String", "OPEN_URL", "\"${p("widget.open")}\"")
+        buildConfigField("String", "OPEN_URL", "\"${p("widget.open").ifEmpty { "https://claude.ai/artifact/2vvUmFQ49Wqd6N4orBoCX1" }}\"")
     }
     buildFeatures { buildConfig = true }
     compileOptions {

@@ -33,7 +33,7 @@ class HiredWidgetProvider : AppWidgetProvider() {
             val mgr = AppWidgetManager.getInstance(ctx)
             val ids = mgr.getAppWidgetIds(ComponentName(ctx, HiredWidgetProvider::class.java))
             try {
-                val body = fetch()
+                val body = fetch(ctx)
                 val json = JSONObject(body)
                 if (json.has("error")) throw IllegalStateException(json.getString("error"))
                 ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY, body).apply()
@@ -46,8 +46,12 @@ class HiredWidgetProvider : AppWidgetProvider() {
         }
     }
 
-    private fun fetch(): String {
-        val url = BuildConfig.DATA_URL + "?token=" + Uri.encode(BuildConfig.TOKEN)
+    private fun fetch(ctx: Context): String {
+        val cfg = ctx.getSharedPreferences(Config.PREFS, Context.MODE_PRIVATE)
+        val base = cfg.getString(Config.KEY_URL, null).orEmpty().ifEmpty { BuildConfig.DATA_URL }
+        val tok = cfg.getString(Config.KEY_TOKEN, null).orEmpty().ifEmpty { BuildConfig.TOKEN }
+        require(base.startsWith("https://")) { "URL não configurada" }
+        val url = base + "?token=" + Uri.encode(tok)
         val c = URL(url).openConnection() as HttpURLConnection
         c.connectTimeout = 15000; c.readTimeout = 20000; c.instanceFollowRedirects = true
         return c.inputStream.bufferedReader().use { it.readText() }.also { c.disconnect() }
@@ -62,7 +66,7 @@ class HiredWidgetProvider : AppWidgetProvider() {
         val v = RemoteViews(ctx.packageName, R.layout.widget_hired)
         if (d == null) {
             v.setTextViewText(R.id.total, "—")
-            v.setTextViewText(R.id.updated, err ?: "Sem dados")
+            v.setTextViewText(R.id.updated, err ?: "Abra o app para configurar")
         } else {
             val total = d.getDouble("totalValue")
             val goal = d.getDouble("goal")
