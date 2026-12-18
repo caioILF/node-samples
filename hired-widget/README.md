@@ -26,3 +26,8 @@ O widget nunca recebe nomes de clientes, POs ou linhas da planilha.
 - Contratos = linhas com PO preenchido nas abas JAN–DEC; valor = coluna "Total Case Value"; mês = nome da aba.
 - Cancelados = linhas da aba CANCELEDS cujo PO consta nos contratos de 2026. Confira os totais contra o dashboard.
 - O token vai embutido no APK (BuildConfig). Use apenas no seu aparelho e não distribua o APK.
+
+## Samsung (One UI)
+- Requer Gradle 8.9 ou superior (AGP 8.7.3); o Android Studio atual costuma sugerir a atualização do wrapper.
+- Ajuste recomendado no aparelho: Configurações > Aplicativos > Hired Cases 2026 > Bateria > "Sem restrições", e desative "Colocar apps não usados em repouso", para o widget continuar atualizando.
+- Se o Android Studio oferecer SDK/AGP mais recentes compatíveis com a sua versão do Android, pode atualizar `compileSdk` e `targetSdk`.
